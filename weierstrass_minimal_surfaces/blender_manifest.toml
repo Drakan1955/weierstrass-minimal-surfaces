@@ -1,0 +1,20 @@
+schema_version = "1.0.0"
+
+id = "weierstrass_minimal_surfaces"
+version = "1.0.0"
+name = "Weierstrass Minimal Surfaces"
+tagline = "Minimal surfaces from the Weierstrass representation"
+maintainer = "Costantino Vita (Drakan) <drakan.addons@gmail.com>"
+type = "add-on"
+
+website = "https://github.com/Drakan1955/weierstrass-minimal-surfaces"
+
+tags = ["Add Mesh"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Costantino Vita"]
+
+[permissions]
+files = "Export and import the parameters as JSON files"
