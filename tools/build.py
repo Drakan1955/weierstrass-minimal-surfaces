@@ -12,17 +12,22 @@ ver = re.search(r'^version\s*=\s*"([^"]+)"', manifest, re.M).group(1)
 init = open(os.path.join(pkg, "__init__.py"), encoding="utf-8").read()
 m = re.search(r'"version":\s*\((\d+),\s*(\d+),\s*(\d+)\)', init)
 assert ".".join(m.groups()) == ver, "version in __init__.py (%s) differs from manifest (%s)" % (".".join(m.groups()), ver)
+for banned in ("eval(", "exec(", "_HAS_BPY"):          # what the Blender Extensions review rejects
+    for f in os.listdir(pkg):
+        if f.endswith(".py"):
+            assert banned not in open(os.path.join(pkg, f), encoding="utf-8").read(), "%s found in %s" % (banned, f)
 
 out = os.path.join(root, "dist")
 os.makedirs(out, exist_ok=True)
-files = ["__init__.py", "blender_manifest.toml"]
+modules = sorted(f for f in os.listdir(pkg) if f.endswith(".py"))
+files = modules + ["blender_manifest.toml"]
 
 with zipfile.ZipFile(os.path.join(out, "weierstrass_minimal_surfaces-%s-extension.zip" % ver), "w", zipfile.ZIP_DEFLATED) as z:
     for f in files + ["../LICENSE"]:
         z.write(os.path.join(pkg, f), os.path.basename(f))
 
 with zipfile.ZipFile(os.path.join(out, "weierstrass_minimal_surfaces-%s.zip" % ver), "w", zipfile.ZIP_DEFLATED) as z:
-    for f in ["__init__.py"]:
+    for f in modules:
         z.write(os.path.join(pkg, f), "weierstrass_minimal_surfaces/" + f)
     z.write(os.path.join(root, "LICENSE"), "weierstrass_minimal_surfaces/LICENSE")
 print("built", ver)

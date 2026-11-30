@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+- Code reorganised after the review on extensions.blender.org: the add-on is now a package of modules (`math_core`, `tori`, `mesh`, `builder`, `expr`, `catalog`, `i18n`, `blender_utils`, `props`, `operators`, `panel`) instead of a single file.
+- The free expressions f(z), g(z) are now evaluated by a whitelisted AST evaluator; the add-on no longer uses `eval` or `exec`.
+- Removed the optional `bpy` import: plain `register()` / `unregister()`.
+- The generated geometry is identical to 1.0.0 (checked vertex by vertex on all presets, with clip, thickness, associate angle and baked morph, in Blender 4.2 and 5.3).
+
 ## 1.0.0
 - First public release. Same code as 0.12.1; the 0.x entries below are the development history.
 
