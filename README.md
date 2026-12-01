@@ -4,6 +4,8 @@
 
 A Blender add-on that builds **minimal surfaces** from the **Weierstrass representation**, with the **associate family** (the continuous deformation of a surface into its conjugate) controlled by a single slider and animatable. It is part of a series of add-ons on mathematical surfaces; the first one is [Hyperslice](https://github.com/Drakan1955/hyperslice).
 
+**Install from Blender Extensions:** [extensions.blender.org/add-ons/weierstrass-minimal-surfaces](https://extensions.blender.org/add-ons/weierstrass-minimal-surfaces/)
+
 ![Gallery](docs/images/gallery.png)
 
 Bottom row: Costa–Hoffman–Meeks surfaces (CHM) of genus 2, 3, 5 and 8.
@@ -34,10 +36,12 @@ Blender **4.2** or later. Tested on 4.2 LTS and 5.3. Needs NumPy, which ships wi
 
 ## Installation
 
+**Recommended:** in Blender open **Edit › Preferences › Get Extensions**, search for *Weierstrass Minimal Surfaces* and press **Install**. Updates arrive automatically.
+
+**Manual install:**
+
 1. Download `weierstrass_minimal_surfaces-X.Y.Z-extension.zip` from the [Releases](../../releases) page.
 2. In Blender: **Edit › Preferences › Get Extensions**, open the drop-down at the top right, choose **Install from Disk…** and pick the zip.
-
-Once published, the add-on will also be available directly from **Get Extensions** (extensions.blender.org).
 
 ## Quick start
 
@@ -60,7 +64,7 @@ Once published, the add-on will also be available directly from **Get Extensions
 
 Add-on di Blender che costruisce **superfici minime** dalla **rappresentazione di Weierstrass**, con la **famiglia associata** controllata da un solo cursore e animabile. L'interfaccia è in inglese e si traduce in italiano quando Blender è impostato in italiano (*Edit › Preferences › Interface › Language*; per i suggerimenti attivare anche *Tooltips*).
 
-Installazione: scaricare lo zip `…-extension.zip` dalla pagina [Releases](../../releases), poi *Edit › Preferences › Get Extensions › Install from Disk…*.
+Installazione: cercare *Weierstrass Minimal Surfaces* in *Edit › Preferences › Get Extensions* e premere *Install*, oppure [Blender Extensions](https://extensions.blender.org/add-ons/weierstrass-minimal-surfaces/). In alternativa, scaricare lo zip `…-extension.zip` dalla pagina [Releases](../../releases), poi *Edit › Preferences › Get Extensions › Install from Disk…*.
 
 ## Licence
 
